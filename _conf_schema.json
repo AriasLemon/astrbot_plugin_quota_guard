@@ -1,0 +1,35 @@
+{
+  "watched_providers": {
+    "description": "启用每日限额熔断的 Provider ID 列表",
+    "type": "list",
+    "default": [
+      "google_gemini/gemini-4-hydrogen"
+    ],
+    "hint": "当列表中某个 Provider 报每日免费限额耗尽（429 RPD）或遇到 503 服务繁忙时，自动进入冷却并在冷却期内直接跳过重试。"
+  },
+  "cooldown_503_minutes": {
+    "description": "遇到 503 服务繁忙时的冷却时长（分钟）",
+    "type": "int",
+    "default": 300,
+    "hint": "当受监控的模型请求遇到 1 次 503 UNAVAILABLE 时立即进入冷却，在该分钟数内跳过重试并直切备用模型；设为 0 可关闭 503 冷却。"
+  },
+  "reset_strategy": {
+    "description": "冷却自动恢复策略",
+    "type": "string",
+    "default": "retry_delay",
+    "options": [
+      "retry_delay",
+      "local_midnight"
+    ],
+    "labels": [
+      "按 Google 返回的 retryDelay / 太平洋时间 0 点（推荐）",
+      "按北京时间当日 24:00 恢复"
+    ],
+    "hint": "Google AI Studio 免费每日配额通常在太平洋时间 00:00（北京时间 16:00 左右）重置。"
+  },
+  "enable_command": {
+    "description": "是否启用 /quotaguard 状态查询与重置指令",
+    "type": "bool",
+    "default": true
+  }
+}

@@ -1,0 +1,6 @@
+name: "astrbot_plugin_quota_guard"
+display_name: "每日配额熔断守卫 (Quota Guard)"
+author: "AriasLemon"
+version: "1.0.1"
+desc: "当受监控模型触发每日免费限额（429 RPD）或遇到 503 服务繁忙后自动进入冷却，后续请求直接走备用模型并跳过重试，节约通讯时间与额度。"
+astrbot_version: ">=4.24.0"
